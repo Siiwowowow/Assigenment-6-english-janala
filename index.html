@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 6</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        html {
+            scroll-behavior:smooth;
+        }
+
+        .section-anchor {
+            scroll-margin-top: 120px;
+        }
+        
+        
+    </style>
+</head>
+
+<body>
+    <section>
+        <div class="navbar bg-slate-100 shadow-sm">
+            <div class="flex-1 p-5">
+                <a class="flex text-2xl font-bold">English <img src="assets/logo.png" alt=""> জানালা</a>
+            </div>
+            <div class="flex-none">
+                <ul class="menu menu-horizontal px-1 gap-2">
+                    <li class="border border-cyan-500 rounded-lg text-cyan-500 hover:bg-cyan-500 hover:text-white"><a
+                            href="#faq"><i class="fa-solid fa-circle-question"></i>FAQ</a></li>
+                    <li class="border border-cyan-500 rounded-lg text-cyan-500 hover:bg-cyan-500 hover:text-white"><a
+                            href="#learn"><i class="fa-solid fa-book-open"></i>Learn</a></li>
+                    <li class="border border-cyan-500 rounded-lg text-cyan-500 hover:bg-cyan-500 hover:text-white"><a><i
+                                class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="flex justify-between items-center p-10">
+            <div>
+                <h1 class="text-3xl font-bold mb-2"><span class="text-[#00bcff]">English</span> is Easy!!</h1>
+                <p class="font-semibold">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন <br> অথবা আপনার
+                    দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে <br> অন্য একটি Level এ</p>
+                <fieldset class="fieldset mt-2">
+                    <input value="text" type="email" class="input mb-2" placeholder="Enter Your Name" />
+                    <input value="123456" type="password" class="input mb-2" placeholder="Password" />
+                </fieldset>
+                <button class="btn bg-cyan-500 text-white">Get Started</button>
+            </div>
+            <div>
+                <img src="assets/hero-student.png" alt="">
+            </div>
+        </div>
+        <main class="w-full">
+            <h1 id="learn" class="text-5xl text-center font-bold mb-10 section-anchor"><span
+                class="text-[#00bcff]">Lets</span> Asked Questions</h1>
+            <section id="vocab-container" class="flex justify-center gap-5">
+            </section>
+            <section id="card-container" class="w-full p-10 rounded">
+            </section>
+
+
+           <!-- Vocabulary Modal -->
+<dialog id="vocab_modal" class="modal">
+    <div class="modal-box p-6 rounded-lg shadow-lg w-full bg-white">
+        <h3 class="text-2xl font-bold flex items-center gap-2">
+            <span id="modal-word"></span>
+            <i class="fa-solid fa-microphone cursor-pointer" id="play-audio" ></i>
+        </h3>
+        <p class="text-lg text-gray-600" id="modal-pronunciation"></p>
+
+        <div class="mt-4">
+            <h4 class="text-lg font-bold">Meaning</h4>
+            <p class="text-gray-700" id="modal-meaning"></p>
+        </div>
+
+        <div class="mt-4">
+            <h4 class="text-lg font-bold">Example</h4>
+            <p class="text-gray-700 italic" id="modal-sentence"></p>
+        </div>
+
+        <div class="mt-4">
+            <h4 class="text-lg font-semibold">সমার্থক শব্দ গুলো</h4>
+            <div class="flex gap-2 mt-2" id="modal-synonyms"></div>
+        </div>
+
+        <div class="modal-action">
+            <form method="dialog">
+                <button class="btn bg-blue-600 text-white px-4 py-2 mt-4 rounded-lg">Close</button>
+            </form>
+        </div>
+    </div>
+</dialog>
+        </main>
+        <h1 id="faq" class="text-5xl text-center font-bold mb-6 section-anchor"><span
+                class="text-[#00bcff]">Frequently</span> Asked Questions</h1>
+        <div class="space-y-5 p-5">
+            <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-3" checked="checked" />
+                <div class="collapse-title font-semibold">1.The difference between var, let, and const</div>
+                <div class="collapse-content text-sm">var is function-scoped and can be re-declared and re-assigned.
+                    let is block-scoped and can be re-assigned, but not re-declared.
+                    const is block-scoped and cannot be re-declared or re-assigned.</div>
+            </div>
+            <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-3" />
+                <div class="collapse-title font-semibold">2.The difference between map(), forEach(), and filter()</div>
+                <div class="collapse-content text-sm">2.forEach() will not return anything. forEach() returns undefined. filter() method will return an array of matching elements else will return an empty array if no matching happens.</div>
+            </div>
+            <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-3" />
+                <div class="collapse-title font-semibold">3. explain arrow functions and how they are different from regular functions</div>
+                <div class="collapse-content text-sm">An arrow function expression is a compact alternative to a traditional function expression, with some semantic differences and deliberate limitations in usage: Arrow functions don't have their own bindings to this , arguments , or super , and should not be used as methods..</div>
+            </div>
+            <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-3" />
+                <div class="collapse-title font-semibold">4.  how JavaScript Promises work?</div>
+                <div class="collapse-content text-sm">Promises handle asynchronous operations, representing a future value.
+                    They have three states: pending, fulfilled, or rejected.
+                    .then() handles successful results, .catch() handles errors.
+                    Promises enable cleaner, chained asynchronous code.</div>
+            </div>
+            <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-3" />
+                <div class="collapse-title font-semibold">5. how closures work in JavaScript?</div>
+                <div class="collapse-content text-sm">A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In other words, a closure gives a function access to its outer scope. In JavaScript, closures are created every time a function is created, at function creation time</div>
+            </div>
+        </div>       
+        <footer class="bg-base-200 border-base-300 border-t-2 border-cyan-100 px-10 py-4">
+            <div class="flex justify-between items-center">
+                <div>
+                    <a class="flex text-xl font-bold">English <img src="assets/logo.png" alt=""> জানালা</a>
+                    <h1 class="font-semibold text-sm">ইংরেজি শিখুন সহজে</h1>
+                    <p class="mt-2 font-medium">Providing ED-Tech Applications since 2025</p>
+                </div>
+                <div>
+                    <h1 class="font-semibold">Follow US</h1>
+                    <ul class="flex gap-5 text-2xl">
+                        <li><a><i class="fa-brands fa-facebook"></i></a></li>
+                        <li><a><i class="fa-brands fa-youtube"></i></a></li>
+                        <li><a><i class="fa-brands fa-whatsapp"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </section>
+    <script src="script/app.js"></script>
+</body>
+
+</html>
