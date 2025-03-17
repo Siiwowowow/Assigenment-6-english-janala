@@ -48,27 +48,58 @@ const fetchVocabDetails = (wordId) => {
         });
 };
 
+
 const showModal = (vocabData) => {
     const modal = document.getElementById('vocab_modal');
-    const word = vocabData.word || 'পাওয়া যায় নাই ';
-    const pronunciation = vocabData.pronunciation ? `(${vocabData.pronunciation})` : '(উচ্চারণ পাওয়া যায় নাই )';
-    const meaning = vocabData.meaning || 'অর্থ পাওয়া যায় নাই ';
-    const sentence = vocabData.sentence || 'উদাহরণ পাওয়া যায় নাই ';
+    const word = vocabData.word || 'পাওয়া যায় নাই';
+    const pronunciation = vocabData.pronunciation || 'উচ্চারণ পাওয়া যায় নাই';
+    const meaning = vocabData.meaning || 'অর্থ পাওয়া যায় নাই';
+    const sentence = vocabData.sentence || 'উদাহরণ পাওয়া যায় নাই';
     const synonyms = vocabData.synonyms && vocabData.synonyms.length > 0 
         ? vocabData.synonyms 
-        : ['সমার্থক শব্দ পাওয়া যায় নাই '];
-    document.getElementById('modal-word').innerText = word;
-    document.getElementById('modal-pronunciation').innerText = pronunciation;
-    document.getElementById('modal-meaning').innerText = meaning;
-    document.getElementById('modal-sentence').innerText = sentence;
-    const synonymsContainer = document.getElementById('modal-synonyms');
-    synonymsContainer.innerHTML = ''; // Clear previous synonyms
-    synonyms.forEach(synonym => {
-        let span = document.createElement('span');
-        span.className = 'px-3 py-1 bg-gray-200 text-gray-800 rounded-lg';
-        span.innerText = synonym;
-        synonymsContainer.appendChild(span);
+        : ['সমার্থক শব্দ পাওয়া যায় নাই'];
+    document.getElementById('vocab_modal').innerHTML = `
+    <div class="modal-box p-5 rounded-lg shadow-lg w-full max-w-md bg-white">
+        <h3 class="text-xl font-bold mb-4">
+            ${word} (<i class="fa-solid fa-microphone text-gray-600 cursor-pointer" id="play-audio"></i>: ${pronunciation})
+        </h3>
+        
+        <div class="mb-4">
+            <h4 class="text-md font-bold text-gray-800">Meaning</h4>
+            <p class="text-gray-700">${meaning}</p>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-md font-bold text-gray-800">Example</h4>
+            <p class="text-gray-600">${sentence}</p>
+            <p class="text-gray-700 font-bold my-2">সম্পর্কিত শব্দ গুলো</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-4">
+            ${synonyms.map(synonym => `
+                <span class="px-3 py-1 bg-gray-200 text-gray-700 rounded-md text-sm">${synonym}</span>
+            `).join('')}
+        </div>
+
+        <div class="modal-action">
+            <form method="dialog">
+                <button class="btn bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-md">
+                    Close
+                </button>
+            </form>
+        </div>
+    </div>
+    `;
+
+    // Add event listener for the microphone icon
+    modal.querySelector('#play-audio').addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent the dialog from closing
+        console.log('Playing audio for:', word);
+        // Example: You could use the Web Speech API or play an audio file
+        // const utterance = new SpeechSynthesisUtterance(word);
+        // window.speechSynthesis.speak(utterance);
     });
+
     modal.showModal();
 };
 const setActiveButton = (level_no) => {
@@ -131,12 +162,12 @@ const showVocab = (vocabs) => {
     validVocabs.forEach((vocab) => {
         const div = document.createElement("div");
         div.classList.add('bg-slate-100', 'rounded-lg', 'shadow-md', 'p-6', 'flex', 'flex-col', 'items-center', 'h-64');
-        const meaning = vocab.meaning || 'অর্থ পাওয়া যায় নাই';
+        const meaning = vocab.meaning || 'অর্থ নাই';
         const pronunciation = vocab.pronunciation || 'উচ্চারণ পাওয়া যায় নাই';
         
         div.innerHTML = `
             <div class="text-center space-y-3 flex-grow w-full">
-                <h1 class="text-2xl font-bold mb-4">${vocab.word || 'পাওয়া যায় নাই'}</h1>
+                <h1 class="text-2xl font-bold mb-4">${vocab.word || 'অর্থ নাই'}</h1>
                 <p class="text-xs font-medium text-gray-500">Meaning / Pronunciation</p>
                 <div class="py-2 px-4 rounded-md">
                     <p class="text-lg font-semibold">"${meaning} / ${pronunciation}"</p>
